@@ -1,5 +1,6 @@
 ﻿@page "/blazorjs"
-@inject IJSRuntime _JSRuntime;
+@inject IJSRuntime _JSRuntime
+@using BlazorShop.Helper
 
 <h3>Blazor js</h3>
 
@@ -18,6 +19,11 @@
     }
 </div>
 
+<div class="row mt-3">
+    <button class="btn btn-primary m-2" style="width:200px" @onclick="ToastrSuccess">Toastr Success</button>
+    <button class="btn btn-danger m-2" style="width:200px" @onclick="ToastrError">Toastr Failure</button>
+</div>
+
 @code {
     private string ConfirmMessage = "Are you sure you want to delete this record";
     private bool ConfirmResult { get; set; }
@@ -25,5 +31,15 @@
     private async Task TestConfirmBox()
     {
         ConfirmResult = await _JSRuntime.InvokeAsync<bool>("confirm", ConfirmMessage);
+    }
+
+    private async Task ToastrSuccess()
+    {
+        await _JSRuntime.ToastrSuccess("Sucess Notification");
+    }
+
+    private async Task ToastrError()
+    {
+        await _JSRuntime.ToastrError("Error Notification");
     }
 }
