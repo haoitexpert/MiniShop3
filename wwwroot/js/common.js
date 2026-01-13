@@ -1,15 +1,27 @@
-﻿window.showToastr = (type, message) => {
-    if (!window.toastr) return;
+﻿window.showToastr = function (type, message) {
+    if (type === 'success') {
+        toastr.success(message);
+    }
+    else if (type === 'error') {
+        toastr.error(message);
+    }
+}
 
-    toastr.options.closeButton = true;
-    toastr.options.positionClass = "toast-top-right";
+window.ShowSwal = function (type, message) {
+    if (type == "success") {
+        Swal.fire({
+            title: "Good job!",
+            text: message,
+            icon: "success"
+        });
+    }
 
-    if (type === "success") toastr.success(message);
-    else if (type === "error") toastr.error(message);
-    else toastr.info(message);
-};
-
-window.ShowSwal = (type, message) => {
-    if (!window.Swal) return;
-    Swal.fire({ icon: type, title: message });
-};
+    if (type == "error") {
+        Swal.fire({
+            icon: "error",
+            title: "Oops...",
+            text: message,
+            footer: '<a href="#">Why do I have this issue?</a>'
+        });
+    }
+}

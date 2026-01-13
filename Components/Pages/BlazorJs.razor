@@ -24,6 +24,15 @@
     <button class="btn btn-danger m-2" style="width:200px" @onclick="ToastrError">Toastr Failure</button>
 </div>
 
+<div class="row mt-3">
+    <button class="btn btn-primary m-2" style="width:200px" @onclick="SweetalertSuccess">Sweetalert Success</button>
+    <button class="btn btn-danger m-2" style="width:200px" @onclick="SweetalertError">Sweetalert Failure</button>
+</div>
+
+<div class="row mt-3">
+    <button class="btn btn-warning m-2" style="width:200px" @onclick="DeleteFlow">Delete Flow (Confirm -> Toastr/Swal)</button>
+</div>
+
 @code {
     private string ConfirmMessage = "Are you sure you want to delete this record";
     private bool ConfirmResult { get; set; }
@@ -41,5 +50,32 @@
     private async Task ToastrError()
     {
         await _JSRuntime.ToastrError("Error Notification");
+    }
+
+    private async Task SweetalertSuccess()
+    {
+        await _JSRuntime.InvokeVoidAsync("ShowSwal", "success", "Task Complete");
+    }
+
+    private async Task SweetalertError()
+    {
+        await _JSRuntime.InvokeVoidAsync("ShowSwal", "error", "Task Failed");
+    }
+
+    private async Task DeleteFlow()
+    {
+        var ok = await _JSRuntime.InvokeAsync<bool>("confirm", "Delete this item?");
+        if (ok)
+        {
+            await _JSRuntime.ToastrSuccess("Deleted!");
+            await _JSRuntime.InvokeVoidAsync("ShowSwal", "success", "Deleted successfully");
+            ConfirmResult = true;
+        }
+        else
+        {
+            await _JSRuntime.ToastrError("Canceled!");
+            await _JSRuntime.InvokeVoidAsync("ShowSwal", "error", "User canceled");
+            ConfirmResult = false;
+        }
     }
 }
